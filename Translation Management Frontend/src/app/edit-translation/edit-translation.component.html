@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2 class="text-center">Edit Translation</h2>
+
+  <form (ngSubmit)="onSubmit()" #editForm="ngForm">
+    <div class="mb-3">
+      <label>English Text</label>
+      <input type="text" class="form-control" [(ngModel)]="translation.textEnglish" name="textEnglish" required />
+    </div>
+
+    <div class="mb-3">
+      <label>French Text</label>
+      <input type="text" class="form-control" [(ngModel)]="translation.textFrench" name="textFrench" />
+    </div>
+
+    <div class="mb-3">
+      <label>Spanish Text</label>
+      <input type="text" class="form-control" [(ngModel)]="translation.textSpanish" name="textSpanish" />
+    </div>
+
+    <div class="mb-3">
+      <label>Context</label>
+      <input type="text" class="form-control" [(ngModel)]="translation.context" name="context" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="cancel()">Cancel</button>
+  </form>
+</div>

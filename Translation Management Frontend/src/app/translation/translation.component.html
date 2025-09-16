@@ -1,0 +1,92 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Manage Translations</h2>
+
+  <!-- Form card (Add / Edit) -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <form (ngSubmit)="saveTranslation()" #translationForm="ngForm">
+        <input type="hidden" [(ngModel)]="translation.id" name="id">
+
+        <div class="row">
+          <div class="col-md-8 mb-3">
+            <label for="textEnglish" class="form-label">English</label>
+            <input id="textEnglish" name="textEnglish" class="form-control"
+                   [(ngModel)]="translation.textEnglish" required>
+          </div>
+          
+        </div>
+
+                <div class="text-end">
+          <button type="submit" class="btn btn-success" [disabled]="loading">
+            {{ translation.id ? 'Update' : 'Save' }}
+          </button>
+          <button type="button" class="btn btn-secondary ms-2" (click)="resetForm()">Cancel</button>
+        </div>
+
+        <div *ngIf="error" class="mt-2 alert alert-danger">{{ error }}</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Search bar -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <input class="form-control" type="text" placeholder="Search translations..."
+             [(ngModel)]="searchText" name="searchText" (ngModelChange)="applyFilter()">
+    </div>
+    <div class="col-md-6 text-end">
+      <button class="btn btn-outline-primary" (click)="resetForm()">Add New</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive mb-4">
+    <table class="table table-hover table-striped align-middle">
+      <thead class="table-light">
+        <tr>
+          <th style="width:60px">ID</th>
+          <th>English</th>
+          <th>French</th>
+          <th>Spanish</th>
+          <th style="width:55px">Context</th>
+          <th style="width:180px" class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of filteredList">
+          <td>{{ t.id }}</td>
+          <td>{{ t.textEnglish }}</td>
+          <td>{{ t.textFrench || '-' }}</td>
+          <td>{{ t.textSpanish || '-' }}</td>
+          <td>{{ t.context || '-' }}</td>
+          <td class="text-center">
+            <button class="btn btn-primary btn-sm me-2" (click)="editTranslation(t)">Edit</button>
+            <button class="btn btn-info btn-sm me-2" (click)="viewTranslationDetails(t)">View</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteTranslation(t.id)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredList.length === 0">
+          <td colspan="6" class="text-center text-muted">No translations found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Details card -->
+  <div id="translation-details" *ngIf="selectedTranslation" class="card mb-5">
+    <div class="card-header bg-secondary text-white">
+      <strong>Translation Details</strong>
+    </div>
+    <div class="card-body">
+      <p><strong>ID:</strong> {{ selectedTranslation.id }}</p>
+      <p><strong>English:</strong> {{ selectedTranslation.textEnglish }}</p>
+      <p><strong>French:</strong> {{ selectedTranslation.textFrench || '-' }}</p>
+      <p><strong>Spanish:</strong> {{ selectedTranslation.textSpanish || '-' }}</p>
+      <p><strong>Context:</strong> {{ selectedTranslation.context || '-' }}</p>
+      <div class="text-end">
+        <button class="btn btn-primary" (click)="editTranslation(selectedTranslation)">Edit</button>
+        <button class="btn btn-secondary ms-2" (click)="selectedTranslation = null">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

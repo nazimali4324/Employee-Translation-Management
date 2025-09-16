@@ -1,0 +1,20 @@
+<div class="container mt-4">
+    <h2 class="text-center">Update Employee</h2>
+    <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+      <div class="form-group mb-3">
+        <label for="firstName">First Name</label>
+        <input id="firstName" class="form-control" formControlName="firstName" />
+      </div>
+      <div class="form-group mb-3">
+        <label for="lastName">Last Name</label>
+        <input id="lastName" class="form-control" formControlName="lastName" />
+      </div>
+      <div class="form-group mb-3">
+        <label for="email">Email</label>
+        <input id="email" class="form-control" formControlName="email" />
+      </div>
+      <button type="submit" class="btn btn-success" [disabled]="employeeForm.invalid">Update</button>
+      <button type="button" class="btn btn-danger ms-2" routerLink="/employees">Cancel</button>
+    </form>
+  </div>
+  

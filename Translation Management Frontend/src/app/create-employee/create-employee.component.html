@@ -1,0 +1,44 @@
+<div class="container mt-4">
+  <h2 class="text-center">Add Employee</h2>
+
+  <form (ngSubmit)="saveEmployee()">
+    <div class="form-group mb-3">
+      <label for="firstName">First Name</label>
+      <input
+        id="firstName"
+        type="text"
+        class="form-control"
+        [(ngModel)]="employee.firstName"
+        name="firstName"
+        required
+      />
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="lastName">Last Name</label>
+      <input
+        id="lastName"
+        type="text"
+        class="form-control"
+        [(ngModel)]="employee.lastName"
+        name="lastName"
+        required
+      />
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        class="form-control"
+        [(ngModel)]="employee.email"
+        name="email"
+        required
+      />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <button type="button" class="btn btn-danger ms-2" routerLink="/employees">Cancel</button>
+  </form>
+</div>

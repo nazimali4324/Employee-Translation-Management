@@ -1,0 +1,6 @@
+<p>ali works!</p>
+<h2>using ngif</h2>
+<input type="radio" name="radio" (click)="changevalue(true)">True
+<input type="radio" name="radio" (click)="changevalue(false)">False
+<div *ngIf="isvalid"> this is valid data</div>
+<div *ngIf="!isvalid"> this is not valid data</div>
